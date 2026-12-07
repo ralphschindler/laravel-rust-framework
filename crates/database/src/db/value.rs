@@ -6,7 +6,7 @@ use std::sync::Arc;
 
 use jiff::civil::{Date, DateTime, Time};
 use jiff::{Timestamp, ZonedDateTime};
-use ulid::Ulid;
+use crate::str::Ulid;
 use uuid::Uuid;
 
 use crate::numeric::Decimal;

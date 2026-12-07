@@ -163,9 +163,9 @@ let token: String = str::random(40);         // 40 letters and digits
 let password: String = str::password(16);    // letters, digits, and symbols
 let id: Uuid = str::uuid();                  // a version 4 UUID
 let ordered: Uuid = str::uuid7();            // a version 7 UUID, which sorts by time
-let ulid: Ulid = str::ulid();                // a ULID, such as 01K7XRWX0E4CMFRGZ8F5T0XFJN
+let ulid: Ulid = str::ulid();                // a ULID, such as 01k7xrwx0e4cmfrgz8f5t0xfjn
 ```
 
 Because `uuid7` and `ulid` embed a creation timestamp at the start, they sort chronologically and append cleanly to database B-tree indexes, making them a better choice for primary keys than random `uuid` values.
 
-`random` and `password` return a `String`, while `uuid`, `uuid7`, and `ulid` return typed `Uuid` and `Ulid` values (call `.to_string()` when you need a string representation). Both `Uuid` and `Ulid` work directly in models, queries, and route parameters. Models with a `Uuid` or `Ulid` [primary key](models.md#primary-keys) generate IDs automatically on creation, so call `uuid7` or `ulid` directly only when generating identifiers outside a model key.
+`random` and `password` return a `String`, while `uuid`, `uuid7`, and `ulid` return typed `Uuid` and `Ulid` values (call `.to_string()` when you need a string representation). A `Ulid` displays, serializes, and is stored in lowercase, as Laravel's ULIDs are, and parses either case. Both `Uuid` and `Ulid` work directly in models, queries, and route parameters. Models with a `Uuid` or `Ulid` [primary key](models.md#primary-keys) generate IDs automatically on creation, so call `uuid7` or `ulid` directly only when generating identifiers outside a model key.
